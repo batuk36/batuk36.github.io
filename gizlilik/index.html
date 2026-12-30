@@ -48,14 +48,16 @@
 <!-- ============================ TÜRKÇE ============================ -->
 <section class="dil-bolum" id="tr" lang="tr">
   <h1>Hastanem Gizlilik Politikası</h1>
-  <p class="tarih">Yürürlük tarihi: 14 Aralık 2026 · Son güncelleme: 14 Aralık 2026</p>
+  <p class="tarih">Yürürlük tarihi: 14 Aralık 2026 · Son güncelleme: 30 Aralık 2026</p>
   <p>Bu metin, BK TEKNOLOJİ tarafından geliştirilen <b>Hastanem</b> mobil oyununun (Android ve iOS) hangi bilgileri nasıl kullandığını sade bir dille anlatır.</p>
 
-  <div class="kutu"><b>Kısaca:</b> Hesap açmanız gerekmez. Oyunun kendi sunucusu yoktur ve oyun ilerlemeniz yalnızca cihazınızda tutulur. Biz sizden ad, e-posta, telefon numarası gibi kişisel bilgiler toplamayız. Oyunda isteğe bağlı ödüllü reklamlar vardır; bu reklamları Google AdMob gösterir ve AdMob bazı cihaz bilgilerini işler.</div>
+  <div class="kutu"><b>Kısaca:</b> Hesap açmanız gerekmez. Biz sizden ad, e-posta, telefon numarası gibi kişisel bilgiler toplamayız. Oyun ilerlemeniz cihazınızda tutulur; ayrıca telefon değiştirdiğinizde taşıyabilmeniz için, size özel <b>anonim</b> bir kimlikle Google Firebase üzerinde bir kopyası saklanır (Ayarlar'dan kapatılabilir). Oyunu iyileştirmek için anonim oyun istatistikleri ve hata raporları (Firebase Analytics ve Crashlytics) toplanır; bu da Ayarlar'dan kapatılabilir. Arkadaş ve oyuncu ligi özelliklerini kullanırsanız şirket adınız, değeriniz ve arkadaş kodunuz diğer oyunculara görünür; bunu da Ayarlar'dan silebilirsiniz. Oyunda isteğe bağlı ödüllü reklamlar vardır; bu reklamları Google AdMob gösterir ve AdMob bazı cihaz bilgilerini işler.</div>
 
   <nav class="icindekiler" aria-label="İçindekiler">
     <ol>
       <li><a href="#tr-cihaz">Cihazınızda kalan veriler</a></li>
+      <li><a href="#tr-firebase">Oyun istatistiği, hata raporu ve bulut kaydı (Firebase)</a></li>
+      <li><a href="#tr-arkadas">Arkadaşlar, hediye para ve oyuncu ligi</a></li>
       <li><a href="#tr-admob">Reklamlar ve Google AdMob</a></li>
       <li><a href="#tr-izin">Kişiselleştirilmiş reklam ve izinler</a></li>
       <li><a href="#tr-cocuk">Çocuklar</a></li>
@@ -73,9 +75,42 @@
     <li>Dil tercihiniz (Türkçe ya da İngilizce),</li>
     <li>Günlük reklam ödülü hakları ve bekleme süreleri gibi oyun içi sayaçlar.</li>
   </ul>
-  <p>Bu bilgilere biz erişemeyiz. <b>Ayarlar › Kayıt aktarımı ve yedekler</b> bölümünden kaydınızı bir dosya olarak indirebilir ya da bir dosyadan geri yükleyebilirsiniz; bu dosya yalnızca sizin seçtiğiniz yere kaydedilir.</p>
+  <p>Cihazınızdaki bu bilgilere biz erişemeyiz (bulut kopyası için aşağıdaki bölüme bakın). <b>Ayarlar › Kayıt aktarımı ve yedekler</b> bölümünden kaydınızı bir dosya olarak indirebilir ya da bir dosyadan geri yükleyebilirsiniz; bu dosya yalnızca sizin seçtiğiniz yere kaydedilir.</p>
   <p>Android'de cihazınızın yedekleme özelliği açıksa, Android uygulama verilerini (oyun kaydı dahil) Google hesabınıza yedekleyebilir. Bu yedekleme Google ve sizin cihaz ayarlarınız tarafından yönetilir; biz bu yedeklere erişemeyiz.</p>
-  <p>Oyunda analiz (analitik) aracı, hata raporlama servisi ya da kullanıcı hesabı yoktur.</p>
+  <p>Oyunda ad, e-posta ya da şifre ile açılan bir kullanıcı hesabı yoktur.</p>
+
+  <h2 id="tr-firebase">1a. Oyun istatistiği, hata raporu ve bulut kaydı (Firebase)</h2>
+  <p>Oyun, Google'ın <b>Firebase</b> hizmetlerini kullanır. Bunlar yalnız mobil uygulamada çalışır:</p>
+  <table>
+    <tr><th>Hizmet</th><th>Ne için</th><th>Hangi bilgiler</th></tr>
+    <tr><td>Firebase Analytics</td><td>Oyuncuların oyunun hangi aşamasında zorlandığını görüp oyunu iyileştirmek</td><td>Oyun içi olaylar (ör. "ilk tesis açıldı", "rehber adımı", oyun günü, açılan ekran, reklam izlendi mi), oturum süresi, uygulama örnek kimliği (rastgele, cihaza özel), cihaz modeli, işletim sistemi, dil, yaklaşık ülke. <b>Reklam kimliği toplanmaz</b> ve bu veriler reklam kişiselleştirmesi için kullanılmaz.</td></tr>
+    <tr><td>Firebase Crashlytics</td><td>Oyunun çökmesine ya da hata vermesine yol açan sorunları bulup düzeltmek</td><td>Hata/çökme anındaki teknik bilgiler (hata mesajı, kodun hangi satırında olduğu, açık ekran), cihaz modeli, işletim sistemi sürümü, uygulama sürümü, rastgele kurulum kimliği</td></tr>
+    <tr><td>Firebase Authentication (anonim)</td><td>Bulut kaydınızı yalnız sizin okuyabilmeniz için</td><td>Rastgele üretilen anonim kullanıcı kimliği. Ad, e-posta ya da telefon numarası <b>istenmez</b>.</td></tr>
+    <tr><td>Cloud Firestore</td><td>Oyun kaydınızın bir kopyasını saklamak ve telefon değiştirirken aktarım kodu ile taşımak</td><td>Oyun kaydınız (tesisler, kasa, ilerleme), oyun sürümü, kayıt zamanı. Aktarım kodu oluşturursanız kaydın bir kopyası 7 gün boyunca o kodla okunabilir.</td></tr>
+  </table>
+  <ul>
+    <li><b>Kapatmak:</b> <i>Ayarlar › Kayıt aktarımı ve yedekler</i> ekranında "Anonim oyun istatistiği ve hata raporu gönder" kutusunu kaldırarak istatistik ve hata raporunu; "Kaydımı bulutta da sakla" kutusunu kaldırarak bulut kaydını kapatabilirsiniz. Bulut kaydını kapattığınızda buluttaki kopyanız ve aktarım kodunuz silinir.</li>
+    <li><b>Saklama:</b> Analytics verileri Google'da en çok 14 ay saklanır. Bulut kaydınız siz kapatana ya da silinmesini isteyene kadar saklanır; aktarım kodları 7 gün sonra kullanılamaz hale gelir.</li>
+    <li>Bu veriler Google'ın sunucularında (Avrupa ve ABD dahil) işlenir. Bilgileri satmayız, reklam için kullanmayız ve başkalarıyla paylaşmayız. Ayrıntılar: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase gizlilik ve güvenlik</a>.</li>
+  </ul>
+
+  <h2 id="tr-arkadas">1b. Arkadaşlar, hediye para ve oyuncu ligi (çevrimiçi özellikler)</h2>
+  <p>Mobil uygulamada başka oyuncularla arkadaş olabilir, onlara <b>oyun içi</b> para (gerçek para değildir, satın alınamaz ve paraya çevrilemez) gönderebilir, ortak girişim kurabilir ve gerçek oyuncu liginde yer alabilirsiniz. Bunun için Cloud Firestore'da şu bilgiler tutulur:</p>
+  <table>
+    <tr><th>Bilgi</th><th>Kim görebilir</th></tr>
+    <tr><td><b>Herkese açık profil:</b> oyunda verdiğiniz şirket adı, rastgele arkadaş kodu (ör. HST-4K8PZ), şirket değeri, tesis sayısı, oyun içi lig sırası, son görülme zamanı</td><td>Uygulamayı kullanan tüm oyuncular (arama ve oyuncu ligi için)</td></tr>
+    <tr><td>Arkadaşlık istekleri ve arkadaş listesi</td><td>Yalnız ilgili iki oyuncu</td></tr>
+    <tr><td>Hediyeler (tutar, gönderen, alıcı, hazır listeden seçilen kısa not, zaman)</td><td>Yalnız gönderen ve alan; alan topladığında silinir</td></tr>
+    <tr><td>Ortak girişimler (tür, taraflar, başlangıç/bitiş günü)</td><td>Yalnız iki ortak</td></tr>
+    <tr><td>Engellediğiniz oyuncular</td><td>Yalnız siz</td></tr>
+    <tr><td>Şikâyetler (şikâyet edilen oyuncu, hazır listeden seçilen neden, zaman)</td><td>Yalnız geliştirici; yalnız kötüye kullanımı incelemek için</td></tr>
+  </table>
+  <ul>
+    <li><b>Serbest yazışma yoktur.</b> Oyuncular birbirine mesaj yazamaz; hediyelere yalnız hazır kısa notlardan biri eklenebilir. Şirket adları uygunsuz kelimelere karşı süzülür. Rahatsız eden bir oyuncuyu <b>engelleyebilir</b> ve <b>şikâyet edebilirsiniz</b>.</li>
+    <li>Ad, e-posta, telefon, konum ya da fotoğraf istenmez; profil yalnız oyundaki şirket bilgilerinden oluşur.</li>
+    <li><b>Kapatmak ve silmek:</b> <i>Ayarlar › Çevrimiçi özellikler › Profilimi gizle ve sil</i> düğmesiyle profiliniz, arkadaş kodunuz, arkadaşlıklarınız ve bekleyen istekleriniz silinir; süren ortak girişimlerden ayrılırsınız. Bulut kaydını kapatmak da bu özellikleri kapatır.</li>
+    <li><b>Saklama:</b> Bu bilgiler siz silene ya da silinmesini isteyene kadar saklanır. Şikâyet kayıtları inceleme bitince silinir.</li>
+  </ul>
 
   <h2 id="tr-admob">2. Reklamlar ve Google AdMob</h2>
   <p>Oyunda yalnızca <b>ödüllü reklamlar</b> vardır: bir reklam ancak siz oyun içindeki reklam düğmesine bastığınızda açılır. Bu reklamları Google'ın <b>AdMob</b> hizmeti sağlar. Reklam göstermek, reklamların sayılması ve ölçülmesi, sahtekârlığın önlenmesi için Google Mobile Ads SDK'sı (AdMob'un uygulama içindeki parçası) şu bilgileri işleyebilir:</p>
@@ -113,10 +148,13 @@
     <li><b>iOS:</b> <i>Ayarlar › Gizlilik ve Güvenlik › İzleme</i> bölümünden Hastanem için izlemeyi kapatabilirsiniz.</li>
     <li><b>Google'daki veriler:</b> Google'ın tuttuğu reklam verileri için <a href="https://myadcenter.google.com" rel="noopener">Google Reklam Merkezim</a> ve Google Gizlilik Politikası'ndaki yolları kullanabilirsiniz.</li>
   </ul>
-  <p>Bizde sizinle ilgili saklanan bir veri bulunmadığı için bizim tarafımızda silinecek bir kayıt da yoktur.</p>
+  <ul>
+    <li><b>Bulut kaydı:</b> Uygulamayı kaldırmak buluttaki kopyayı silmez. <i>Ayarlar › Kayıt aktarımı ve yedekler</i> ekranında "Kaydımı bulutta da sakla" kutusunu kaldırırsanız buluttaki kaydınız hemen silinir. Uygulama artık cihazınızda değilse, aynı ekranda görünen "Bulut kimliği"ni (biliyorsanız) aşağıdaki adrese yazın; kaydınızı 30 gün içinde sileriz.</li>
+    <li><b>İstatistik ve hata raporları:</b> Bu veriler kişiyle eşleşmez; Google tarafından süre dolunca silinir. Göndermeyi istediğiniz an Ayarlar'dan kapatabilirsiniz.</li>
+  </ul>
 
   <h2 id="tr-hak">6. KVKK ve GDPR kapsamındaki haklarınız</h2>
-  <p>Türkiye'de 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), Avrupa'da ise Genel Veri Koruma Tüzüğü (GDPR) kapsamında; verilerinize ilişkin bilgi isteme, düzeltme, silme, itiraz etme ve verdiğiniz izni geri çekme haklarınız vardır. Biz kişisel veri saklamadığımız için bu talepler genellikle reklam verileriyle ilgili olacaktır: izninizi oyundaki "Gizlilik ve reklam izinleri" düğmesiyle değiştirebilir, Google'ın tuttuğu veriler için Google'a başvurabilirsiniz. Reklamlarla ilgili veri işleme, Avrupa'da verdiğiniz izne, diğer ülkelerde ise reklam hizmetinin sunulması ve sahtekârlığın önlenmesi gibi meşru amaçlara dayanır. Sorularınız için bize yazabilirsiniz; ayrıca bulunduğunuz ülkenin veri koruma kurumuna (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette bulunma hakkınız vardır.</p>
+  <p>Türkiye'de 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), Avrupa'da ise Genel Veri Koruma Tüzüğü (GDPR) kapsamında; verilerinize ilişkin bilgi isteme, düzeltme, silme, itiraz etme ve verdiğiniz izni geri çekme haklarınız vardır. Biz ad, e-posta gibi kişisel veri saklamayız; sakladığımız yalnız anonim bulut kaydınız ve anonim istatistiklerdir (bkz. 1a ve 5. bölüm). Reklam verileri için: izninizi oyundaki "Gizlilik ve reklam izinleri" düğmesiyle değiştirebilir, Google'ın tuttuğu veriler için Google'a başvurabilirsiniz. Reklamlarla ilgili veri işleme, Avrupa'da verdiğiniz izne, diğer ülkelerde ise reklam hizmetinin sunulması ve sahtekârlığın önlenmesi gibi meşru amaçlara dayanır. Sorularınız için bize yazabilirsiniz; ayrıca bulunduğunuz ülkenin veri koruma kurumuna (Türkiye'de Kişisel Verileri Koruma Kurumu) şikâyette bulunma hakkınız vardır.</p>
 
   <h2 id="tr-degisiklik">7. Değişiklikler</h2>
   <p>Oyuna yeni özellikler eklenirse (örneğin uygulama içi satın alma ile reklamsız paket) bu metni güncelleyebiliriz. Güncel metin her zaman bu sayfada, en üstteki tarihle birlikte yayımlanır. Önemli değişiklikleri oyun içinde ya da mağaza sayfasında da duyururuz.</p>
@@ -130,14 +168,16 @@
 <!-- ============================ ENGLISH ============================ -->
 <section class="dil-bolum" id="en" lang="en">
   <h1>Hastanem Privacy Policy</h1>
-  <p class="tarih">Effective date: 14 December 2026 · Last updated: 14 December 2026</p>
+  <p class="tarih">Effective date: 14 December 2026 · Last updated: 30 December 2026</p>
   <p>This policy explains in plain language what information the <b>Hastanem</b> mobile game (Android and iOS), developed by BK TEKNOLOJİ, uses and how.</p>
 
-  <div class="kutu"><b>In short:</b> You do not need an account. The game has no server of its own and your progress is stored only on your device. We do not collect personal information such as your name, email address or phone number. The game contains optional rewarded ads, which are served by Google AdMob, and AdMob processes some device information.</div>
+  <div class="kutu"><b>In short:</b> You do not need an account. We do not collect personal information such as your name, email address or phone number. Your progress is stored on your device, and a copy is also kept on Google Firebase under an <b>anonymous</b> ID of your own so you can move it to a new phone (you can turn this off in Settings). To improve the game we collect anonymous gameplay statistics and error reports (Firebase Analytics and Crashlytics), which you can also turn off in Settings. If you use the friends and player league features, your company name, value and friend code are visible to other players; you can delete this in Settings too. The game contains optional rewarded ads, which are served by Google AdMob, and AdMob processes some device information.</div>
 
   <nav class="icindekiler" aria-label="Contents">
     <ol>
       <li><a href="#en-device">Data that stays on your device</a></li>
+      <li><a href="#en-firebase">Gameplay statistics, error reports and cloud save (Firebase)</a></li>
+      <li><a href="#en-friends">Friends, gift money and the player league</a></li>
       <li><a href="#en-admob">Ads and Google AdMob</a></li>
       <li><a href="#en-consent">Personalised ads and consent</a></li>
       <li><a href="#en-children">Children</a></li>
@@ -155,9 +195,42 @@
     <li>Your language preference (Turkish or English),</li>
     <li>In-game counters such as daily ad reward limits and cooldowns.</li>
   </ul>
-  <p>We cannot access this information. In <b>Settings › Save transfer &amp; backups</b> you can download your save as a file or restore it from a file; that file is saved only where you choose.</p>
+  <p>We cannot access this information on your device (for the cloud copy see the next section). In <b>Settings › Save transfer &amp; backups</b> you can download your save as a file or restore it from a file; that file is saved only where you choose.</p>
   <p>On Android, if device backup is turned on, Android may back up app data (including your saved game) to your Google account. This backup is managed by Google and your device settings; we cannot access it.</p>
-  <p>The game contains no analytics tools, no crash-reporting service and no user accounts.</p>
+  <p>The game has no user accounts with a name, email address or password.</p>
+
+  <h2 id="en-firebase">1a. Gameplay statistics, error reports and cloud save (Firebase)</h2>
+  <p>The game uses Google <b>Firebase</b> services. They run only in the mobile app:</p>
+  <table>
+    <tr><th>Service</th><th>Purpose</th><th>Information</th></tr>
+    <tr><td>Firebase Analytics</td><td>To see where players get stuck and improve the game</td><td>In-game events (e.g. "first facility opened", "tutorial step", game day, screen opened, whether an ad was watched), session length, app instance ID (random, per device), device model, operating system, language, approximate country. <b>No advertising ID is collected</b> and this data is not used to personalise ads.</td></tr>
+    <tr><td>Firebase Crashlytics</td><td>To find and fix problems that make the game crash or fail</td><td>Technical details at the time of an error or crash (error message, where in the code it happened, current screen), device model, operating system version, app version, random installation ID</td></tr>
+    <tr><td>Firebase Authentication (anonymous)</td><td>So that only you can read your cloud save</td><td>A randomly generated anonymous user ID. No name, email or phone number is <b>asked for</b>.</td></tr>
+    <tr><td>Cloud Firestore</td><td>To keep a copy of your saved game and move it to a new phone with a transfer code</td><td>Your saved game (facilities, cash, progress), game version, save time. If you create a transfer code, a copy of the save can be read with that code for 7 days.</td></tr>
+  </table>
+  <ul>
+    <li><b>Turning it off:</b> In <i>Settings › Save transfer &amp; backups</i>, untick "Send anonymous game statistics and error reports" to stop statistics and error reports, and untick "Also keep my save in the cloud" to turn off cloud save. Turning off cloud save deletes your cloud copy and transfer code.</li>
+    <li><b>Retention:</b> Analytics data is kept by Google for up to 14 months. Your cloud save is kept until you turn it off or ask us to delete it; transfer codes stop working after 7 days.</li>
+    <li>This data is processed on Google's servers (including in Europe and the United States). We do not sell it, use it for advertising or share it with others. Details: <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy and security</a>.</li>
+  </ul>
+
+  <h2 id="en-friends">1b. Friends, gift money and the player league (online features)</h2>
+  <p>In the mobile app you can become friends with other players, send them <b>in-game</b> money (it is not real money, cannot be bought and cannot be cashed out), start joint ventures and appear in a real player league. For this, the following is stored in Cloud Firestore:</p>
+  <table>
+    <tr><th>Information</th><th>Who can see it</th></tr>
+    <tr><td><b>Public profile:</b> the company name you chose in the game, a random friend code (e.g. HST-4K8PZ), company value, number of facilities, in-game league rank, last seen time</td><td>All players using the app (for search and the player league)</td></tr>
+    <tr><td>Friend requests and friend list</td><td>Only the two players involved</td></tr>
+    <tr><td>Gifts (amount, sender, recipient, a short note picked from a fixed list, time)</td><td>Only the sender and the recipient; deleted when collected</td></tr>
+    <tr><td>Joint ventures (type, partners, start/end day)</td><td>Only the two partners</td></tr>
+    <tr><td>Players you have blocked</td><td>Only you</td></tr>
+    <tr><td>Reports (reported player, reason picked from a fixed list, time)</td><td>Only the developer, solely to review abuse</td></tr>
+  </table>
+  <ul>
+    <li><b>There is no free-text chat.</b> Players cannot write messages to each other; a gift can only carry one of the fixed short notes. Company names are filtered for inappropriate words. You can <b>block</b> and <b>report</b> a player who bothers you.</li>
+    <li>No name, email, phone number, location or photo is asked for; the profile consists only of your in-game company details.</li>
+    <li><b>Turning it off and deleting:</b> <i>Settings › Online features › Hide and delete my profile</i> deletes your profile, friend code, friendships and pending requests, and leaves any running joint ventures. Turning off cloud save also turns these features off.</li>
+    <li><b>Retention:</b> This information is kept until you delete it or ask us to delete it. Report records are deleted once reviewed.</li>
+  </ul>
 
   <h2 id="en-admob">2. Ads and Google AdMob</h2>
   <p>The game shows <b>rewarded ads only</b>: an ad opens only when you tap an ad button in the game. These ads are provided by Google <b>AdMob</b>. To serve ads, count and measure them, and prevent fraud, the Google Mobile Ads SDK (the part of AdMob inside the app) may process:</p>
@@ -195,10 +268,13 @@
     <li><b>iOS:</b> Go to <i>Settings › Privacy &amp; Security › Tracking</i> and turn tracking off for Hastanem.</li>
     <li><b>Data held by Google:</b> For advertising data held by Google, use <a href="https://myadcenter.google.com" rel="noopener">Google My Ad Center</a> and the options described in Google's Privacy Policy.</li>
   </ul>
-  <p>Because we do not store any data about you, there is nothing for us to delete on our side.</p>
+  <ul>
+    <li><b>Cloud save:</b> Uninstalling the app does not delete the cloud copy. Untick "Also keep my save in the cloud" in <i>Settings › Save transfer &amp; backups</i> and your cloud save is deleted at once. If the app is no longer on your device, email us the "Cloud ID" shown on that screen (if you know it) and we will delete your save within 30 days.</li>
+    <li><b>Statistics and error reports:</b> This data is not linked to you as a person and is deleted by Google when its retention period ends. You can stop sending it at any time in Settings.</li>
+  </ul>
 
   <h2 id="en-rights">6. Your rights under GDPR and KVKK</h2>
-  <p>Under the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK) you have the right to request information about your data, and to have it corrected or deleted, to object, and to withdraw consent. Since we do not keep personal data, such requests will usually concern advertising data: you can change your consent with the "Privacy and ad consent" button in the game, and contact Google about data it holds. In Europe, ad-related processing is based on your consent; elsewhere it is based on legitimate purposes such as providing the ad service and preventing fraud. You are welcome to contact us with any questions, and you also have the right to complain to your local data protection authority.</p>
+  <p>Under the EU General Data Protection Regulation (GDPR) and Turkey's Personal Data Protection Law No. 6698 (KVKK) you have the right to request information about your data, and to have it corrected or deleted, to object, and to withdraw consent. We do not keep personal data such as your name or email; we keep only your anonymous cloud save and anonymous statistics (see sections 1a and 5). For advertising data: you can change your consent with the "Privacy and ad consent" button in the game, and contact Google about data it holds. In Europe, ad-related processing is based on your consent; elsewhere it is based on legitimate purposes such as providing the ad service and preventing fraud. You are welcome to contact us with any questions, and you also have the right to complain to your local data protection authority.</p>
 
   <h2 id="en-changes">7. Changes</h2>
   <p>If we add new features (for example an ad-free pack bought in the app), we may update this policy. The current version is always published on this page with the date at the top. We will also announce important changes in the game or on the store page.</p>
